@@ -230,3 +230,45 @@ navLinks.forEach(link => {
         currentCloud = newCloud;
     });
 });
+
+// ==========================================      music      ==========================================
+const lastFmUser = 'stargazingvibe';
+const lastFmApiKey = 'ac9f7caa1585008a979683450d80f888'; 
+
+const lastFmUrl = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${lastFmUser}&api_key=${lastFmApiKey}&format=json&limit=1`;
+
+async function fetchNowPlaying() {
+    try {
+        const response = await fetch(lastFmUrl);
+        const data = await response.json();
+        
+        const track = data.recenttracks.track[0];
+        
+        const statusElement = document.getElementById('track-status');
+        const nameElement = document.getElementById('track-name');
+        const artElement = document.getElementById('track-art');
+
+        if (track['@attr'] && track['@attr'].nowplaying === 'true') {
+            statusElement.textContent = 'Listening to Spotify';
+            nameElement.classList.remove('scrolling');
+            nameElement.textContent = `${track.name} - ${track.artist['#text']}`;
+
+            if (nameElement.scrollWidth > nameElement.parentElement.clientWidth) {
+                nameElement.classList.add('scrolling');
+            }
+            
+            artElement.src = track.image[1]['#text']; 
+            artElement.style.display = 'block'; 
+        } else {
+            statusElement.textContent = 'Spotify Offline';
+            nameElement.textContent = 'Not listening right now';
+            artElement.style.display = 'none';
+        }
+    } catch (error) {
+        console.error("Error fetching music data:", error);
+    }
+}
+
+fetchNowPlaying();
+
+setInterval(fetchNowPlaying, 15000);
