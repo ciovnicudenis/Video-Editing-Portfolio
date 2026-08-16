@@ -1,3 +1,5 @@
+// ==========================================      three.js      ==========================================
+
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -136,3 +138,80 @@ function animate( time ) { // little animation for our cube :)
     renderer.render( scene, camera );
 }
 renderer.setAnimationLoop( animate );
+
+
+// ==========================================      clouds      ==========================================
+// im getting every element from the list of links in the html header and storing them 
+const navLinks = document.querySelectorAll('.header ul li a');
+
+// every link has a text, something like a unordered_map<string, string> in c++
+const sectionContent = {
+    'About': '<span class="highlight">STRGZN</span> (stargazing) is my <span class="highlight">VFX journal</span> that I started three years ago while trying to replace my addiction to video games. After a long journey trying to find my style I settled on creating <span class="highlight">3D environments using 2D assets</span> and combine that with various effects to create a <span class="highlight">unique experience</span>.',
+    'Skills': 'I have been using <span class="highlight">Adobe After Effects</span> for four years and <span class="highlight">Blender</span> for almost a year.',
+    'Projects': 'Take a look at my projects on <a href="https://www.youtube.com/@00strgzn" target="_blank" rel="noopener noreferrer">Youtube</a> | <a href="https://instagram.com/00strgzn" target="_blank" rel="noopener noreferrer">Instagram</a> | <a href="https://tiktok.com/@00strgzn" target="_blank" rel="noopener noreferrer">Tiktok</a>.',
+    'Contact': 'You can reach out to me via email at <a href="mailto:00strgzn@gmail.com">00strgzn@gmail.com</a> or on <a href="https://instagram.com/00strgzn" target="_blank" rel="noopener noreferrer">Instagram</a>. I am always open to collaborations and new opportunities.',
+};
+
+// i need this variable to see if a cloud is on my screen already and if yes which one
+let currentCloud = null;
+
+navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        const targetHref = link.getAttribute('href');
+
+        // the logo, making the clouds disappear
+        if (targetHref === '#home') {
+            if (currentCloud) {
+                // slide cloud to the left
+                currentCloud.classList.remove('in-center');
+                currentCloud.classList.add('out-left');
+                
+                // im removing the element after the animation is done
+                const cloudToRemove = currentCloud;
+                setTimeout(() => {
+                    if (cloudToRemove) cloudToRemove.remove();
+                }, 700);
+                
+                // set the current cloud to null so ik that there s no cloud 
+                currentCloud = null; 
+            }
+            return;
+        }
+
+        // the text boxes
+        e.preventDefault(); // prevent the default anchor behavior
+
+        const linkText = link.textContent.trim();
+        const newText = sectionContent[linkText] || 'Content coming soon...';
+
+        // if there s a cloud on the screen im sliding it to the left
+        if (currentCloud) {
+            currentCloud.classList.remove('in-center');
+            currentCloud.classList.add('out-left');
+            
+            const cloudToRemove = currentCloud;
+            setTimeout(() => {
+                if (cloudToRemove) cloudToRemove.remove();
+            }, 700);
+        }
+
+        // making a new cloud
+        const newCloud = document.createElement('div');
+        newCloud.className = 'cloud-box';
+        
+        // putting the text inside the cloud
+        newCloud.innerHTML = `<h3>${linkText}</h3><p>${newText}</p>`;
+        
+        // adding the cloud to the html
+        document.body.appendChild(newCloud);
+
+        // forcing a reflow to ensure the transition works
+        void newCloud.offsetWidth;
+
+        // sliding the cloud to the center of the screen
+        newCloud.classList.add('in-center');
+        
+        // update so ik the current cloud
+        currentCloud = newCloud;
+    });
+});
