@@ -6,6 +6,21 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'https://unpkg.com/three@latest/examples/jsm/loaders/DRACOLoader.js';
 import { HDRLoader } from 'https://unpkg.com/three@latest/examples/jsm/loaders/HDRLoader.js';
 
+// loading
+const loadingManager = new THREE.LoadingManager();
+
+// runs when all models and textures are fully loaded
+loadingManager.onLoad = function() {
+    const loadingScreen = document.getElementById('loading-screen');
+
+    loadingScreen.classList.add('fade-out');
+
+    setTimeout(() => {
+        loadingScreen.remove();
+    }, 1000);
+};
+
+// scene setup
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0xe6f0e6, 0.02);
 const canvas = document.getElementById('experience-canvas');
@@ -22,7 +37,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.2;
 
 // setting the background of the scene
-const hdrLoader = new HDRLoader();
+const hdrLoader = new HDRLoader(loadingManager);
 hdrLoader.load('assets/citrus_orchard_road_puresky_4k.hdr', function(hdr) {
     hdr.mapping = THREE.EquirectangularReflectionMapping;
     scene.background = hdr;
@@ -34,7 +49,7 @@ hdrLoader.load('assets/citrus_orchard_road_puresky_4k.hdr', function(hdr) {
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/'); 
 
-const loader = new GLTFLoader();
+const loader = new GLTFLoader(loadingManager);
 loader.setDRACOLoader(dracoLoader); // link it to the GLTFLoader
 
 // loading the 3d model
