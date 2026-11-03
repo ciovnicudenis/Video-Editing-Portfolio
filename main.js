@@ -3,8 +3,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'https://unpkg.com/three@latest/examples/jsm/loaders/DRACOLoader.js';
-import { HDRLoader } from 'https://unpkg.com/three@latest/examples/jsm/loaders/HDRLoader.js';
+import { DRACOLoader } from 'https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/loaders/DRACOLoader.js';
+import { HDRLoader } from 'https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/loaders/HDRLoader.js';
 
 // loading
 const loadingManager = new THREE.LoadingManager();
