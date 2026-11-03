@@ -47,7 +47,7 @@ hdrLoader.load('assets/citrus_orchard_road_puresky_4k.hdr', function(hdr) {
 
 // initializing DRACOLoader
 const dracoLoader = new DRACOLoader();
-dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/'); 
+dracoLoader.setDecoderPath('./assets/draco/');
 
 const loader = new GLTFLoader(loadingManager);
 loader.setDRACOLoader(dracoLoader); // link it to the GLTFLoader
