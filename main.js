@@ -340,21 +340,21 @@ setInterval(fetchNowPlaying, 30000);
 // the id is the part after "v=" in the youtube link (or after /shorts/ or youtu.be/)
 const projects = {
     'Romanian': [
-        { type: 'instagram', id: 'De4ov4tETFi', thumb: './assets/thumbs/alex-bittman.jpg', artist: 'Alex Bittman', description: 'Visualizer on loop edited by me for the City of Love Tour - Iași.' },
+        { type: 'instagram', id: 'De4ov4tETFi', thumb: './assets/thumbs/alexbittman.jpg', artist: 'Alex Bittman', description: 'Visualizer on loop edited by me for the City of Love Tour - Iași.' },
         { type: 'spotify', id: 'album/3CfNIXJN5F2BmIIng9g2Gm', artist: 'geeko!', description: 'Cover animation on loop edited by me.' },
         { id: '-iOBISlMHAw', artist: 'geeko! feat. ursaru', description: 'Lyric video & song cover art edited by me.' },
         { type: 'tiktok', id: '7629346445279202592', user: 'geekotoogeeked', thumb: './assets/thumbs/geeko-promo.jpg', artist: 'geeko!', description: 'Promo video animation edited by me.' },
         { type: 'tiktok', id: '7678634244792503574', user: 'sadb0i.club', thumb: './assets/thumbs/berechet-promo.jpg', artist: 'sadboi club (for berechet)', description: 'Promo video animation. Edited the second part (when the mountains come up).' },
         { id: 'FjSck1HKERo', artist: 'blt', description: 'Visualizer on loop edited by me.' },
-        // { id: 'ADD_ID', artist: '986dxvid feat. NANE', description: 'Visualizer on loop edited by me.' },
+        { id: 'S-6fR2MWHow', artist: '986dxvid feat. NANE', description: 'Visualizer on loop edited by me.' },
         { type: 'tiktok', id: '7633413851941309718', user: 'awgericlives', thumb: './assets/thumbs/awgeric.jpg', artist: 'awgeric', description: 'Stream intro edited by me.' },
-        // { id: 'ADD_ID', artist: 'awgeric', description: 'Stream intro edited by me.' },
-        // { id: 'ADD_ID', artist: 'HealMyStormy', description: 'Stream intro edited by me.' },
+        { id: '0My5hpSL2yI', artist: 'awgeric', description: 'Stream intro edited by me.' },
+        { id: 'CbHyAc7tH2I', artist: 'HealMyStormy', description: 'Stream intro edited by me.' },
         { type: 'spotify', id: 'track/1AZaBTG1rvJFJ0jz6MZSxr', artist: 'mgpurple', description: 'Cover animation on loop edited by me.' },
         { id: 'p7Y64I28Ki4', artist: 'idontfaceit', description: 'Music video edited by me.' },
         { id: 'TxpADtUw90g', artist: 'idontfaceit', description: 'Music video edited by me.' },
         { id: 'zn2k9lKgjeU', artist: 'idontfaceit feat. ianegkn', description: 'Visualizer on loop edited by me.' },
-        // { id: 'ADD_ID', artist: 'Anxi', description: 'Lyric video edited by me.' },
+        { id: 'GS0l-xYbuYs', artist: 'Anxi', description: 'Lyric video edited by me.' },
     ],
     'International': [
         { type: 'instagram', id: 'DdyDjxjImff', thumb: './assets/thumbs/tezzus.jpg', artist: 'Tezzus', description: 'Visualizer on loop edited by me for the Young Thug - New Generation Tour.' },
