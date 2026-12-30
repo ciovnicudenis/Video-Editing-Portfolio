@@ -232,43 +232,68 @@ navLinks.forEach(link => {
 });
 
 // ==========================================      music      ==========================================
-const lastFmUser = 'stargazingvibe';
-const lastFmApiKey = 'ac9f7caa1585008a979683450d80f888'; 
+const LISTENBRAINZ_USER = 'your_username';
+const nowPlayingUrl = `https://api.listenbrainz.org/1/user/${encodeURIComponent(LISTENBRAINZ_USER)}/playing-now`;
 
-const lastFmUrl = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${lastFmUser}&api_key=${lastFmApiKey}&format=json&limit=1`;
+let lastTrackUrl = null;
+let lastArtUrl = null;
+
+async function getAlbumArt(trackUrl) {
+    if (!trackUrl) return null;
+    if (trackUrl === lastTrackUrl) return lastArtUrl;
+
+    try {
+        const response = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(trackUrl)}`);
+        if (!response.ok) return null;
+        const data = await response.json();
+        lastTrackUrl = trackUrl;
+        lastArtUrl = data.thumbnail_url ?? null;
+        return lastArtUrl;
+    } catch {
+        return null; // still show the song without a cover
+    }
+}
 
 async function fetchNowPlaying() {
     try {
-        const response = await fetch(lastFmUrl);
+        const response = await fetch(nowPlayingUrl);
+        if (!response.ok) {
+            throw new Error(`ListenBrainz error ${response.status}`);
+        }
+
         const data = await response.json();
-        
-        const track = data.recenttracks.track[0];
-        
+        const track = data.payload?.listens?.[0]?.track_metadata;
+
         const statusElement = document.getElementById('track-status');
         const nameElement = document.getElementById('track-name');
         const artElement = document.getElementById('track-art');
 
-        if (track['@attr'] && track['@attr'].nowplaying === 'true') {
+        if (track) {
             statusElement.textContent = 'Listening to Spotify';
             nameElement.classList.remove('scrolling');
-            nameElement.textContent = `${track.name} - ${track.artist['#text']}`;
+            nameElement.textContent = `${track.track_name} - ${track.artist_name}`;
 
             if (nameElement.scrollWidth > nameElement.parentElement.clientWidth) {
                 nameElement.classList.add('scrolling');
             }
-            
-            artElement.src = track.image[1]['#text']; 
-            artElement.style.display = 'block'; 
+
+            const artUrl = await getAlbumArt(track.additional_info?.spotify_id);
+            if (artUrl) {
+                artElement.src = artUrl;
+                artElement.style.display = 'block';
+            } else {
+                artElement.style.display = 'none';
+            }
         } else {
             statusElement.textContent = 'Spotify Offline';
+            nameElement.classList.remove('scrolling');
             nameElement.textContent = 'Not listening right now';
             artElement.style.display = 'none';
         }
     } catch (error) {
-        console.error("Error fetching music data:", error);
+        console.error('Error fetching music data:', error);
     }
 }
 
 fetchNowPlaying();
-
-setInterval(fetchNowPlaying, 15000);
+setInterval(fetchNowPlaying, 30000);
