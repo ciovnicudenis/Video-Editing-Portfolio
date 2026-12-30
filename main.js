@@ -274,8 +274,6 @@ async function fetchNowPlaying() {
         const nameElement = document.getElementById('track-name');
         const artElement = document.getElementById('track-art');
 
-        nameElement.classList.remove('scrolling');
-
         if (!track) {
             statusElement.textContent = 'Spotify Offline';
             nameElement.textContent = 'Not listening right now';
@@ -284,10 +282,14 @@ async function fetchNowPlaying() {
         }
 
         statusElement.textContent = current ? 'Listening to Spotify' : 'Last played on Spotify';
-        nameElement.textContent = `${track.track_name} - ${track.artist_name}`;
+        const newText = `${track.track_name} - ${track.artist_name}`;
+        if (nameElement.textContent !== newText) {
+            nameElement.classList.remove('scrolling');
+            nameElement.textContent = newText;
 
-        if (nameElement.scrollWidth > nameElement.parentElement.clientWidth) {
-            nameElement.classList.add('scrolling');
+            if (nameElement.scrollWidth > nameElement.parentElement.clientWidth) {
+                nameElement.classList.add('scrolling');
+            }
         }
 
         const artUrl = await getAlbumArt(track.additional_info?.spotify_id);
