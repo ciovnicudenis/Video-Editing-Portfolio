@@ -38,7 +38,7 @@ renderer.toneMappingExposure = 1.2;
 
 // setting the background of the scene
 const hdrLoader = new HDRLoader(loadingManager);
-hdrLoader.load('assets/citrus_orchard_road_puresky_4k.hdr', function(hdr) {
+hdrLoader.load('assets/citrus_orchard_road_puresky_1k.hdr', function(hdr) {
     hdr.mapping = THREE.EquirectangularReflectionMapping;
     scene.background = hdr;
     scene.environment = hdr; 
@@ -54,7 +54,7 @@ loader.setDRACOLoader(dracoLoader); // link it to the GLTFLoader
 
 // loading the 3d model
 loader.load( 
-    './assets/3dlogo.glb', 
+    './assets/3dlogo-small.glb', 
     function ( glb ) { 
         //console.log(glb.scene.children[0].name);
         glb.scene.rotateY(Math.PI / 2); // rotating the model to face the camera
