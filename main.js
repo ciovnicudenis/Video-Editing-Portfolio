@@ -232,7 +232,7 @@ navLinks.forEach(link => {
 });
 
 // ==========================================      music      ==========================================
-const LISTENBRAINZ_USER = 'your_username';
+const LISTENBRAINZ_USER = 'strgzn';
 const nowPlayingUrl = `https://api.listenbrainz.org/1/user/${encodeURIComponent(LISTENBRAINZ_USER)}/playing-now`;
 
 let lastTrackUrl = null;
