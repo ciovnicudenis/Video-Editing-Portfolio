@@ -280,3 +280,120 @@
     text-decoration: none;
     cursor: pointer;
 }
+
+.project-description {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-shadow: 0 0 8px rgba(4, 4, 4, 0.63);
+    overflow-wrap: break-word;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: rgb(255, 228, 148);
+    text-shadow: 0 0 8px rgba(4, 4, 4, 0.63);
+    transition: color 0.3s ease;
+}
+
+.project-link:hover {
+    color: rgb(252, 181, 1);
+}
+
+/* projects box */
+.cloud-box.projects-box {
+    max-width: 900px;
+    max-height: 75vh;
+    overflow-y: auto;
+    border-radius: 40px;
+    padding: 2rem;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.project-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-tab {
+    font-family: inherit;
+    font-size: 1rem;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    padding: 0.5rem 1.25rem;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.project-tab:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.project-tab.active {
+    color: rgb(24, 66, 30);
+    background: rgb(255, 228, 148);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.project-video {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    background: black;
+    cursor: pointer;
+}
+
+.project-video.tiktok,
+.project-video.instagram {
+    aspect-ratio: 9 / 16;
+}
+
+.project-video.spotify {
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, rgb(29, 185, 84), rgb(12, 40, 22));
+}
+
+.project-video img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.project-video:hover img {
+    transform: scale(1.05);
+}
+
+.play-icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+}
+
+.project-artist {
+    margin-top: 0.5rem;
+    color: rgb(255, 228, 148);
+    text-shadow: 0 0 8px rgba(4, 4, 4, 0.63);
+}

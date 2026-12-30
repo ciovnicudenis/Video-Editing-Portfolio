@@ -163,8 +163,7 @@ const navLinks = document.querySelectorAll('.header ul li a');
 const sectionContent = {
     'About': '<span class="highlight">STRGZN</span> (stargazing) is my <span class="highlight">VFX journal</span> that I started three years ago while trying to replace my addiction to video games. After a long journey trying to find my style I settled on creating <span class="highlight">3D environments using 2D assets</span> and combine that with various effects to create a <span class="highlight">unique experience</span>.',
     'Skills': 'I have been using <span class="highlight">Adobe After Effects</span> for four years and <span class="highlight">Blender</span> for almost a year.',
-    'Projects': 'Take a look at my projects on <a href="https://www.youtube.com/@00strgzn" target="_blank" rel="noopener noreferrer">Youtube</a> | <a href="https://instagram.com/00strgzn" target="_blank" rel="noopener noreferrer">Instagram</a> | <a href="https://tiktok.com/@00strgzn" target="_blank" rel="noopener noreferrer">Tiktok</a>.\nCheck out my editing packs/project files on <a href="https://payhip.com/strgzn/" target="_blank" rel="noopener noreferrer">Payhip</a>.',
-    'Contact': 'You can reach out to me via email at <a href="mailto:00strgzn@gmail.com">00strgzn@gmail.com</a> or on <a href="https://instagram.com/00strgzn" target="_blank" rel="noopener noreferrer">Instagram</a>. I am always open to collaborations and new opportunities.',
+    'Contact': 'You can reach out to me via email at <a href="mailto:00strgzn@gmail.com">00strgzn@gmail.com</a> or on <a href="https://instagram.com/00strgzn" target="_blank" rel="noopener noreferrer">Instagram</a>. I am always open to collaborations and new opportunities.<br><br>You can also find me on <a href="https://www.youtube.com/@00strgzn" target="_blank" rel="noopener noreferrer">Youtube</a> | <a href="https://tiktok.com/@00strgzn" target="_blank" rel="noopener noreferrer">Tiktok</a>.<br>Check out my editing packs/project files on <a href="https://payhip.com/strgzn/" target="_blank" rel="noopener noreferrer">Payhip</a>.',
 };
 
 // i need this variable to see if a cloud is on my screen already and if yes which one
@@ -215,7 +214,41 @@ navLinks.forEach(link => {
         newCloud.className = 'cloud-box';
         
         // putting the text inside the cloud
-        newCloud.innerHTML = `<h3>${linkText}</h3><p>${newText}</p>`;
+                const isProjects = linkText === 'Projects';
+        if (isProjects) newCloud.classList.add('projects-box');
+
+        newCloud.innerHTML = `<h3>${linkText}</h3>${isProjects ? renderProjectsBox() : `<p>${newText}</p>`}`;
+        loadSpotifyCovers(newCloud);
+
+        newCloud.addEventListener('click', (event) => {
+            // switching tabs
+            const tabButton = event.target.closest('.project-tab');
+            if (tabButton) {
+                if (tabButton.classList.contains('active')) return;
+
+                newCloud.querySelectorAll('.project-tab').forEach(button => {
+                    const isActive = button === tabButton;
+                    button.classList.toggle('active', isActive);
+                    button.setAttribute('aria-pressed', isActive);
+                });
+                newCloud.querySelector('.projects-grid').innerHTML = renderProjects(tabButton.dataset.tab);
+                loadSpotifyCovers(newCloud);
+                return;
+            }
+
+            // swap the thumbnail for the real player when clicked
+            const videoButton = event.target.closest('button.project-video');
+            if (!videoButton) return;
+
+            const { type, id } = videoButton.dataset;
+            const player = document.createElement('iframe');
+            player.className = `project-video ${type}`;
+            player.src = platforms[type].player(id);
+            player.title = videoButton.getAttribute('aria-label');
+            player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            player.referrerPolicy = 'strict-origin-when-cross-origin';
+            videoButton.replaceWith(player);
+        });
         
         // adding the cloud to the html
         document.body.appendChild(newCloud);
@@ -302,3 +335,118 @@ async function fetchNowPlaying() {
 
 fetchNowPlaying();
 setInterval(fetchNowPlaying, 30000);
+
+// ==========================================      vids      ==========================================
+// the id is the part after "v=" in the youtube link (or after /shorts/ or youtu.be/)
+const projects = {
+    'Romanian': [
+        { type: 'instagram', id: 'De4ov4tETFi', thumb: './assets/thumbs/alex-bittman.jpg', artist: 'Alex Bittman', description: 'Visualizer on loop edited by me for the City of Love Tour - Iași.' },
+        { type: 'spotify', id: 'album/3CfNIXJN5F2BmIIng9g2Gm', artist: 'geeko!', description: 'Cover animation on loop edited by me.' },
+        { id: '-iOBISlMHAw', artist: 'geeko! feat. ursaru', description: 'Lyric video & song cover art edited by me.' },
+        { type: 'tiktok', id: '7629346445279202592', user: 'geekotoogeeked', thumb: './assets/thumbs/geeko-promo.jpg', artist: 'geeko!', description: 'Promo video animation edited by me.' },
+        { type: 'tiktok', id: '7678634244792503574', user: 'sadb0i.club', thumb: './assets/thumbs/berechet-promo.jpg', artist: 'sadboi club (for berechet)', description: 'Promo video animation. Edited the second part (when the mountains come up).' },
+        { id: 'FjSck1HKERo', artist: 'blt', description: 'Visualizer on loop edited by me.' },
+        // { id: 'ADD_ID', artist: '986dxvid feat. NANE', description: 'Visualizer on loop edited by me.' },
+        { type: 'tiktok', id: '7633413851941309718', user: 'awgericlives', thumb: './assets/thumbs/awgeric.jpg', artist: 'awgeric', description: 'Stream intro edited by me.' },
+        // { id: 'ADD_ID', artist: 'awgeric', description: 'Stream intro edited by me.' },
+        // { id: 'ADD_ID', artist: 'HealMyStormy', description: 'Stream intro edited by me.' },
+        { type: 'spotify', id: 'track/1AZaBTG1rvJFJ0jz6MZSxr', artist: 'mgpurple', description: 'Cover animation on loop edited by me.' },
+        { id: 'p7Y64I28Ki4', artist: 'idontfaceit', description: 'Music video edited by me.' },
+        { id: 'TxpADtUw90g', artist: 'idontfaceit', description: 'Music video edited by me.' },
+        { id: 'zn2k9lKgjeU', artist: 'idontfaceit feat. ianegkn', description: 'Visualizer on loop edited by me.' },
+        // { id: 'ADD_ID', artist: 'Anxi', description: 'Lyric video edited by me.' },
+    ],
+    'International': [
+        { type: 'instagram', id: 'DdyDjxjImff', thumb: './assets/thumbs/tezzus.jpg', artist: 'Tezzus', description: 'Visualizer on loop edited by me for the Young Thug - New Generation Tour.' },
+        { type: 'instagram', id: 'Df5kyaOxX4h', thumb: './assets/thumbs/unitus.jpg', artist: 'Unitus', description: 'Visualizer on loop edited by me for his concert.' },
+        { id: 'j_k_OB-UYno', artist: 'sxored', description: 'Music video edited by me (drawings by sxored).' },
+        { id: '3PFWbI5bkVM', artist: 'yit', description: 'Custom 3d environments edited by me.' },
+        { id: 'X0jxnefixEM', artist: 'orellitsa', description: 'Music video edited by me.' },
+    ],
+};
+
+
+
+// how to open and play a video from each site
+const platforms = {
+    youtube: {
+        name: 'YouTube',
+        link: id => `https://www.youtube.com/watch?v=${id}`,
+        player: id => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`,
+    },
+    tiktok: {
+        name: 'TikTok',
+        link: (id, user) => `https://www.tiktok.com/@${user}/video/${id}`,
+        player: id => `https://www.tiktok.com/player/v1/${id}?autoplay=1`,
+    },
+    instagram: {
+        name: 'Instagram',
+        link: id => `https://www.instagram.com/p/${id}/`,
+        player: id => `https://www.instagram.com/p/${id}/embed/`,
+    },
+    spotify: {
+        name: 'Spotify',
+        link: id => `https://open.spotify.com/${id}`,
+    },
+};
+
+// makes the video cards for one tab
+function renderProjects(tab) {
+    return projects[tab].map(({ type = 'youtube', id, user, thumb, artist, description }) => {
+        const platform = platforms[type];
+        const link = platform.link(id, user);
+        const image = thumb ?? (type === 'youtube' ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null);
+
+        // spotify cards open the song, everything else plays in the box
+        const media = type === 'spotify'
+            ? `<a class="project-video spotify" href="${link}" target="_blank" rel="noopener noreferrer" aria-label="Open ${artist} on Spotify">
+                    <img data-spotify-id="${id}" alt="">
+                    <span class="play-icon">&#9654;</span>
+                </a>`
+            : `<button class="project-video ${type}" data-type="${type}" data-id="${id}" aria-label="Play video by ${artist}">
+                    ${image ? `<img src="${image}" alt="">` : ''}
+                    <span class="play-icon">&#9654;</span>
+                </button>`;
+
+        return `
+            <div class="project">
+                ${media}
+                <div class="project-artist">${artist}</div>
+                ${description ? `<div class="project-description">${description}</div>` : ''}
+                <a class="project-link" href="${link}" target="_blank" rel="noopener noreferrer" aria-label="${artist} on ${platform.name}">${type === 'spotify' ? 'Listen' : 'Watch'} on ${platform.name}</a>
+            </div>
+        `;
+    }).join('');
+}
+
+// gets the cover of each song from spotify
+const spotifyCovers = {};
+
+function loadSpotifyCovers(box) {
+    box.querySelectorAll('img[data-spotify-id]').forEach(async (img) => {
+        const id = img.dataset.spotifyId;
+        try {
+            if (!spotifyCovers[id]) {
+                const trackUrl = encodeURIComponent(platforms.spotify.link(id));
+                const response = await fetch(`https://open.spotify.com/oembed?url=${trackUrl}`);
+                if (!response.ok) return;
+                spotifyCovers[id] = (await response.json()).thumbnail_url;
+            }
+            if (spotifyCovers[id]) img.src = spotifyCovers[id];
+        } catch {
+            // no cover, the card keeps its green background
+        }
+    });
+}
+
+// makes the tab buttons + the videos of the first tab
+function renderProjectsBox() {
+    const tabs = Object.keys(projects);
+    return `
+        <div class="project-tabs">
+            ${tabs.map((tab, i) => `
+                <button class="project-tab ${i === 0 ? 'active' : ''}" data-tab="${tab}" aria-pressed="${i === 0}">${tab}</button>
+            `).join('')}
+        </div>
+        <div class="projects-grid">${renderProjects(tabs[0])}</div>`;
+}
