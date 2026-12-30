@@ -254,42 +254,45 @@ async function getAlbumArt(trackUrl) {
     }
 }
 
+async function fetchTrack(url) {
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error(`ListenBrainz error ${response.status}`);
+    }
+    const data = await response.json();
+    return data.payload?.listens?.[0]?.track_metadata ?? null;
+}
+
 async function fetchNowPlaying() {
     try {
-        const response = await fetch(nowPlayingUrl);
-        if (!response.ok) {
-            throw new Error(`ListenBrainz error ${response.status}`);
-        }
+        const listensUrl = `https://api.listenbrainz.org/1/user/${encodeURIComponent(LISTENBRAINZ_USER)}/listens?count=1`;
 
-        const data = await response.json();
-        const track = data.payload?.listens?.[0]?.track_metadata;
+        const current = await fetchTrack(nowPlayingUrl);
+        const track = current ?? await fetchTrack(listensUrl);
 
         const statusElement = document.getElementById('track-status');
         const nameElement = document.getElementById('track-name');
         const artElement = document.getElementById('track-art');
 
-        if (track) {
-            statusElement.textContent = 'Listening to Spotify';
-            nameElement.classList.remove('scrolling');
-            nameElement.textContent = `${track.track_name} - ${track.artist_name}`;
+        nameElement.classList.remove('scrolling');
 
-            if (nameElement.scrollWidth > nameElement.parentElement.clientWidth) {
-                nameElement.classList.add('scrolling');
-            }
-
-            const artUrl = await getAlbumArt(track.additional_info?.spotify_id);
-            if (artUrl) {
-                artElement.src = artUrl;
-                artElement.style.display = 'block';
-            } else {
-                artElement.style.display = 'none';
-            }
-        } else {
+        if (!track) {
             statusElement.textContent = 'Spotify Offline';
-            nameElement.classList.remove('scrolling');
             nameElement.textContent = 'Not listening right now';
             artElement.style.display = 'none';
+            return;
         }
+
+        statusElement.textContent = current ? 'Listening to Spotify' : 'Last played on Spotify';
+        nameElement.textContent = `${track.track_name} - ${track.artist_name}`;
+
+        if (nameElement.scrollWidth > nameElement.parentElement.clientWidth) {
+            nameElement.classList.add('scrolling');
+        }
+
+        const artUrl = await getAlbumArt(track.additional_info?.spotify_id);
+        if (artUrl) artElement.src = artUrl;
+        artElement.style.display = artUrl ? 'block' : 'none';
     } catch (error) {
         console.error('Error fetching music data:', error);
     }
