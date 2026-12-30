@@ -273,3 +273,10 @@
     0% { transform: translateX(0); }
     100% { transform: translateX(-100%); }
 }
+
+.spotify-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
